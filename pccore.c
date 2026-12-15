@@ -1050,6 +1050,7 @@ void pccore_term(void) {
       }
     }
     VideoFilter_Deinit(hVFMng1);
+    hVFMng1 = NULL;
   }
 #endif
 

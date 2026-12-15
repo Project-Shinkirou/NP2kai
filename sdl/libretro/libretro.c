@@ -272,6 +272,7 @@ int pre_main(const char *argv) {
     milstr_ncat(CMDFILE, argv, 1024);
     milstr_ncat(CMDFILE, "\"", 1024);
   }
+  ARGUC=0; PARAMCOUNT=0; memset(ARGUV,0,sizeof(ARGUV));
   parse_cmdline(CMDFILE);
 
    for (i = 0; i<64; i++)
@@ -1694,9 +1695,11 @@ void retro_init (void)
          log_cb(RETRO_LOG_INFO, "Frontend supports RGB565 (or XRGB8888).\n");
 }
 
+static int firstcall=1;
 void retro_deinit(void)
 {
-   np2_end();
+   if (!firstcall) np2_end();
+   firstcall=1; PARAMCOUNT=0; np2_main_disk_images_count=0; disk_index=0; lastidx=0; disk_inserted=false; did_reset=false;
 }
 
 void retro_reset (void)
@@ -1711,7 +1714,7 @@ void retro_reset (void)
 }
 extern  void playretro();
 
-static int firstcall=1;
+
 
 void retro_run (void)
 {

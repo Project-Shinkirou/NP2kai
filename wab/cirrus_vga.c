@@ -5492,7 +5492,7 @@ int cirrusvga_drawGraphic(){
 #endif
 	int i, j, width, height, bpp;
 	uint32_t_ line_offset = 0;
-#if defined(_WIN32)
+#if defined(_WIN32) && !defined(__LIBRETRO__)
 	LOGPALETTE * lpPalette;
 	HDC hdc = np2wabwnd.hDCBuf;
 #endif

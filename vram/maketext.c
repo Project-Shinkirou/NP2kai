@@ -346,7 +346,11 @@ void maketext(int text_renewal) {
 					}
 				}
 				if ((nowline >= 0) && (nowline < TEXT_CL)) {
-					// width80
+#ifdef SHINKI_ROWS
+                    extern void shinki_row(int);
+                    if (!nowline) {hook_fontrom_flush(); shinki_row(y);}
+#endif
+                    // width80
 					for (x=0; x<TEXTXMAX; x++) {
 						int fntline;
 						UINT8 data;
@@ -363,6 +367,9 @@ void maketext(int text_renewal) {
 						*(UINT32 *)(q+4) = text_table[color[x] + (data & 15)];
 						q += 8;
 					}
+#ifdef SHINKI_ROWS
+                    if (!nowline) {hook_fontrom_flush(); shinki_row(-1);}
+#endif
 				}
 				else {
 					// width80
@@ -659,7 +666,11 @@ void maketext40(int text_renewal) {
 					}
 				}
 				if ((nowline >= 0) && (nowline < TEXT_CL)) {
-					// width40
+#ifdef SHINKI_ROWS
+                    extern void shinki_row(int);
+                    if (!nowline) {hook_fontrom_flush(); shinki_row(y);}
+#endif
+                    // width40
 					for (x=0; x<(TEXTXMAX/2); x++) {
 						int fntline;
 						UINT8 data;
@@ -682,6 +693,9 @@ void maketext40(int text_renewal) {
 															(data&0xf)][1];
 						q += 16;
 					}
+#ifdef SHINKI_ROWS
+                    if (!nowline) {hook_fontrom_flush(); shinki_row(-1);}
+#endif
 				}
 				else {
 					// width40

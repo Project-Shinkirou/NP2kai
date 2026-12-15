@@ -47,6 +47,7 @@ dosio_term(void)
 
 /* ファイル操作 */
 FILEH file_open(const OEMCHAR *path) {
+  if (!path || !*path) return FILEH_INVALID;
   FILEH hRes = NULL;
 
 #if defined(_WINDOWS) && !defined(__LIBRETRO__) && defined(OSLANG_UTF8)
@@ -69,6 +70,7 @@ FILEH file_open(const OEMCHAR *path) {
 }
 
 FILEH file_open_rb(const OEMCHAR *path) {
+  if (!path || !*path) return FILEH_INVALID;
   FILEH hRes = NULL;
 
 #if defined(_WINDOWS) && !defined(__LIBRETRO__) && defined(OSLANG_UTF8)
@@ -91,6 +93,7 @@ FILEH file_open_rb(const OEMCHAR *path) {
 }
 
 FILEH file_open_rw(const OEMCHAR *path) {
+  if (!path || !*path) return FILEH_INVALID;
   FILEH hRes = NULL;
 
 #if defined(_WINDOWS) && !defined(__LIBRETRO__) && defined(OSLANG_UTF8)
@@ -113,6 +116,7 @@ FILEH file_open_rw(const OEMCHAR *path) {
 }
 
 FILEH file_create(const OEMCHAR *path) {
+  if (!path || !*path) return FILEH_INVALID;
   FILEH hRes = NULL;
 
 #if defined(_WINDOWS) && !defined(__LIBRETRO__) && defined(OSLANG_UTF8)
@@ -444,7 +448,7 @@ BRESULT file_getshortname(const OEMCHAR *path, OEMCHAR *shortname, UINT cchShort
 
 BOOL file_islink(const OEMCHAR *path) {
 
-#if defined(_WINDOWS) && !defined(__LIBRETRO__)
+#if defined(_WIN32)
 	DWORD attr = GetFileAttributesA(path);
 	return((attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_REPARSE_POINT)) ? TRUE : FALSE);
 #else

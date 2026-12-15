@@ -100,7 +100,7 @@ void opna_destruct(POPNA opna)
 {
 #if defined(SUPPORT_FMGEN)
 	if(enable_fmgen) {
-		if(opna->fmgen) OPNA_Destruct(opna->fmgen);
+		if(opna->fmgen) { OPNA_Destruct(opna->fmgen); opna->fmgen = NULL; }
 	}
 #endif	/* SUPPORT_FMGEN */
 }

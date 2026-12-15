@@ -1,0 +1,55 @@
+{
+  "plugin_id": "np2kai",
+  "family_id": "pc98",
+  "display_name": "Neko Project II kai",
+  "version": "0.86.0-shinki-1",
+  "prebuilt": "out",
+  "license": "See bundled notices",
+  "licenses": [
+    "LICENSE",
+    "shinki/MODIFICATIONS.md",
+    "shinki/libretro-header.txt",
+    "LICENSES/dosbox-fpu/LICENSE-GPL.TXT",
+    "LICENSES/fmgen/fmgen_readme.txt",
+    "LICENSES/fmgen/fmgen_readme_kai.txt",
+    "LICENSES/fmgen/fmgen_readme_np2.txt",
+    "LICENSES/LICENSE-C86CTL.TXT",
+    "LICENSES/LICENSE-GA1280A.TXT",
+    "LICENSES/LICENSE-GD54XX.TXT",
+    "LICENSES/LICENSE-I386C-FPU.TXT",
+    "LICENSES/LICENSE-I386C-SIMD.TXT",
+    "LICENSES/LICENSE-I386C.TXT",
+    "LICENSES/LICENSE-LGY98.TXT",
+    "LICENSES/LICENSE-LIO.TXT",
+    "LICENSES/LICENSE-SCCI.TXT",
+    "LICENSES/LICENSE-TGUI9680.TXT",
+    "LICENSES/LICENSE-ZLIB.TXT",
+    "LICENSES/LICENSE.TXT",
+    "LICENSES/mame/LICENSE-MAME-GPL.TXT",
+    "LICENSES/mamebsd/LICENSE-MAME-BSD.TXT",
+    "LICENSES/softfloat/README.txt",
+    "LICENSES/softfloat/README2.txt",
+    "LICENSES/softfloat/SoftFloat-history.txt",
+    "LICENSES/softfloat/SoftFloat-source.txt",
+    "LICENSES/softfloat/SoftFloat.txt",
+    "LICENSES/softfloat3/COPYING.txt",
+    "LICENSES/softfloat3/np2_memo.txt",
+    "LICENSES/softfloat3/README.txt",
+    "LICENSES/softfloat3/README2.txt",
+    "LICENSES/全体説明.txt"
+  ],
+  "userFiles": [
+    ".shinki/np2kai/"
+  ],
+  "captions": true,
+  "media": {
+    "system": "np2kai",
+    "extensions": [
+      "hdm",
+      "hdi",
+      "nhd",
+      "fdi",
+      "d88"
+    ]
+  }
+}

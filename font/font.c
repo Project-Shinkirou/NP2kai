@@ -262,6 +262,10 @@ void hook_fontrom_flush(void) {
       hf_fucOutput(hf_buffer);
     }
     hf_bufloc = hf_buffer;
+#ifdef SHINKI_ROWS
+    /* Each emitted buffer starts in ASCII mode. */
+    hf_type = 0;
+#endif
   }
 }
 

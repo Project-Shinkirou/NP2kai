@@ -634,7 +634,7 @@ else ifeq ($(platform), wincross64)
 # Emscripten
 else ifeq ($(platform), emscripten)
 	TARGET := $(TARGET_NAME)_libretro_$(platform).bc
-	PLATFORM_DEFINES += -DEMSCRIPTEN -I$(EMSCRIPTEN)/system/include
+	PLATFORM_DEFINES += -DEMSCRIPTEN
 	STATIC_LINKING=1
 	DISABLE_GCC_SECURITY_FLAGS = 1
 	SUPPORT_NP2_THREAD = 0
@@ -796,7 +796,11 @@ SOURCES_CXX += $(NP21_SOURCES_CXX)
 #	$(NP2_PATH)/sdl/libretro/libretro-common/formats/libchdr/libchdr_flac_codec.c \
 #	$(NP2_PATH)/sdl/libretro/libretro-common/streams/trans_stream_zlib.c
 
-ifneq ($(STATIC_LINKING), 1)
+ifneq ($(SHINKI),)
+PLATFORM_DEFINES += -DSHINKI_ROWS
+SOURCES_C += $(NP2_PATH)/sound/ymzadpcmc.c $(NP2_PATH)/sound/ymzadpcmg.c
+endif
+ifneq ($(STATIC_LINKING)$(SHINKI), 1)
 SOURCES_C += 	$(NP2_PATH)/sdl/libretro/libretro-common/compat/compat_strcasestr.c \
 	$(NP2_PATH)/sdl/libretro/libretro-common/compat/compat_fnmatch.c \
 	$(NP2_PATH)/sdl/libretro/libretro-common/compat/compat_getopt.c \
