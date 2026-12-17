@@ -1,6 +1,6 @@
 # NP2kai for ShinkiEMU
 
-本地实验版基于 AZO234/NP2kai 5939e0c6d5985c4c08fc70f289a83290e5d3e6f7。CoreKit 使用 51dfbe586905526ac137158d5ff8d1b5cb057579。Manager 使用 Project-Shinkirou/ShinkiEMU 的 codex/libretro-v4 分支。请将 NP2kai、ShinkiEMU-CoreKit 和 ShinkiEMU 三个仓库放在同一目录中。
+本地实验版基于 AZO234/NP2kai 5939e0c6d5985c4c08fc70f289a83290e5d3e6f7。本轮使用 CoreKit 与 Manager 的 codex/corekit-v4-unified 实验分支。请将 NP2kai、CoreKit 和 ShinkiEMU 三个仓库放在同一目录中。
 
 ## 构建
 
