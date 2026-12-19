@@ -1,0 +1,10 @@
+{
+  "display_name": "Neko Project II kai",
+  "android_context": "optional",
+  "implementations": [
+    {
+      "plugin_id": "np2kai",
+      "family_id": "pc98"
+    }
+  ]
+}

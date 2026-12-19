@@ -1,6 +1,6 @@
 # NP2kai for ShinkiEMU
 
-本地实验版基于 AZO234/NP2kai 5939e0c6d5985c4c08fc70f289a83290e5d3e6f7。本轮使用 CoreKit 与 Manager 的 codex/corekit-v4-unified 实验分支。请将 NP2kai、CoreKit 和 ShinkiEMU 三个仓库放在同一目录中。
+本地实验版基于 AZO234/NP2kai 5939e0c6d5985c4c08fc70f289a83290e5d3e6f7。Windows 包使用 CoreKit 86b061971e5cd4e6a249e9d159ab939128d3d086，需支持 PC-98 的 ABI v4 Manager。请将 NP2kai、CoreKit 和 ShinkiEMU 三个仓库放在同一目录中。
 
 ## 构建
 

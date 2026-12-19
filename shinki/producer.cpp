@@ -179,4 +179,4 @@ static void flushRows() {
 }
 const RetroProducer producer = {"pc98",      "np2kai",    "Neko Project II kai",
                                 "NEC PC-98", "pc98-disk", resolve,
-                                installHook, flushRows, "0.86.0-shinki-1"};
+                                installHook, flushRows, "0.86.0-shinki-2"};
