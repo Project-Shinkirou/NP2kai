@@ -37,3 +37,4 @@ Manager Web 的 Rust 和 wasm-bindgen 依赖见其 Platforms/Web/README.md。Win
 用 NASM 和 python shinki/test_disk.py DIRECTORY 创建一次性测试盘。将 BIOS 副本放入 DIRECTORY/np2kai 后，运行 python shinki/check_web.py DIRECTORY --channel chrome 或使用 msedge。测试拦截本地翻译地址，断言渐进字幕没有重复前缀，只产生一项稳定的测试短句请求。
 
 上游改动集中在 libretro 构建、参数和设备释放、文件打开、字体编码与 40/80 列文字行观测。通用 ABI、帧和输入代码在 CoreKit。样本验证见 docs/coverage/np2kai.md。
+After packaging the Windows DLL, run python shinki/release.py to create the Windows archive and validate the fork identity, descriptor, licenses and file hashes using CoreKit 86b061971e5cd4e6a249e9d159ab939128d3d086.
