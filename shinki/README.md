@@ -38,3 +38,10 @@ Manager Web 的 Rust 和 wasm-bindgen 依赖见其 Platforms/Web/README.md。Win
 
 上游改动集中在 libretro 构建、参数和设备释放、文件打开、字体编码与 40/80 列文字行观测。通用 ABI、帧和输入代码在 CoreKit。样本验证见 docs/coverage/np2kai.md。
 After packaging the Windows DLL, run python shinki/release.py to create the Windows archive and validate the fork identity, descriptor, licenses and file hashes using CoreKit 86b061971e5cd4e6a249e9d159ab939128d3d086.
+
+
+## Windows caption development branch
+
+Use CoreKit acd48972f2def8bcfbc79061572acce147c0953e for this branch. The earlier release instructions document the published package. Recompile the bridge and producer together. Caption v2 sends a replaceable draft followed by a stable JSON view for host translation. Hosts advertising v1 alone receive UTF-8 captions. Translation is overlay-only.
+
+PC-98 text comes from the font ROM and text-plane redraw callbacks. Boot memory counters are suppressed and adjacent rows differing only in indentation are coalesced. The adapter can still expose menus and BASIC prompts. Bitmap-only lettering has no text-plane representation.
