@@ -34,7 +34,7 @@ def release(plugin, upstream, branch, revision, sequence, dll):
                 continue
             if name.startswith("LICENSES/"):
                 name="licenses/"+name[9:]
-            elif name!=local["library"] and not name.startswith("system/"):
+            elif name!=local["library"] and not name.startswith(("system/", "licenses/")):
                 name="licenses/"+name
             if name=="licenses/全体説明.txt":
                 name="licenses/overview-ja.txt"
