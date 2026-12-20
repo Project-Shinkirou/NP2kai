@@ -1,9 +1,9 @@
 """Build with MinGW-w64 or an activated Emscripten SDK and GNU Make."""
 from pathlib import Path
-import json, shutil, subprocess, sys, tempfile
+import os, json, shutil, subprocess, sys, tempfile
 here = Path(__file__).resolve().parent
 root = here.parent
-kit = root.parent / "CoreKit" / "Source"
+kit = Path(os.environ.get("SHINKI_COREKIT_ROOT", root.parent / "CoreKit")) / "Source"
 bridge = kit / "SDK/shinki-emu-libretro"
 out = here / "out"
 out.mkdir(exist_ok=True)
@@ -25,6 +25,11 @@ def glue():
     (out/"core.js").write_text((out/"np.mjs").read_text("utf8").replace("export default createCore;","")+"\n"+(bridge.parent/"shinki-emu-browser/bindings.js").read_text("utf8")+(bridge/"bindings.js").read_text("utf8"),"utf8")
     shutil.copyfile(out/"np.wasm",out/"core_bg.wasm")
 def build(web):
+    if not web:
+        rust_target="x86_64-pc-windows-gnu"
+        rust_dir=Path(os.environ.get("CARGO_TARGET_DIR",kit.parent/"target")).absolute()
+        run(["cargo","build","--locked","--release","--target",rust_target,"--target-dir",str(rust_dir),"-p","shinki-emu-libretro"],cwd=kit.parent)
+        rust_lib=rust_dir/rust_target/"release/libshinki_emu_libretro.a"
     with tempfile.TemporaryDirectory() as tmp:
         src=Path(tmp)
         tracked=subprocess.check_output(["git","ls-files","-z"],cwd=root).decode().split("\0")
@@ -40,7 +45,7 @@ def build(web):
             run(["em++",*args,str(bridge/"browser.cpp"),"-fexceptions","--no-entry","-sALLOW_MEMORY_GROWTH=1","-sINITIAL_MEMORY=134217728","-sSTACK_SIZE=4194304","-sMODULARIZE=1","-sEXPORT_ES6=1","-sEXPORT_NAME=createCore","-sEXPORTED_RUNTIME_METHODS=FS,HEAPU8","-sEXPORTED_FUNCTIONS=_malloc,_free","-o","np.mjs"],cwd=out)
             glue()
         else:
-            run(["g++",*args,"-shared","-static","-o","shinki_emu_np2kai.dll","-lwinmm","-lws2_32","-lshlwapi","-lpsapi","-liphlpapi","-luserenv","-lgdi32","-lole32","-luuid"],cwd=out)
+            run(["g++",*args,str(rust_lib),"-lbcrypt","-lsynchronization","-lntdll","-shared","-static","-o","shinki_emu_np2kai.dll","-lwinmm","-lws2_32","-lshlwapi","-lpsapi","-liphlpapi","-luserenv","-lgdi32","-lole32","-luuid"],cwd=out)
             pack()
 if __name__=="__main__":
     {"web":lambda:build(True),"windows":lambda:build(False),"pack":pack,"glue":glue}[sys.argv[1]]()

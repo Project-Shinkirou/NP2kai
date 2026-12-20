@@ -45,3 +45,13 @@ After packaging the Windows DLL, run python shinki/release.py to create the Wind
 Use CoreKit acd48972f2def8bcfbc79061572acce147c0953e for this branch. The earlier release instructions document the published package. Recompile the bridge and producer together. Caption v2 sends a replaceable draft followed by a stable JSON view for host translation. Hosts advertising v1 alone receive UTF-8 captions. Translation is overlay-only.
 
 PC-98 text comes from the font ROM and text-plane redraw callbacks. Boot memory counters are suppressed and adjacent rows differing only in indentation are coalesced. The adapter can still expose menus and BASIC prompts. Bitmap-only lettering has no text-plane representation.
+
+
+## Cross-platform development
+
+Use the matching CoreKit libretro-platforms development branch. The bridge
+uses the host audio service and shared Rust PCM converter and encoding
+services. For Linux, Android, OpenHarmony and Apple SDK targets, run
+python shinki/native_build.py <Rust target> with the appropriate SDK.
+Windows continues to use the native Windows recipe. The local development
+package is not a reviewed release identity.
