@@ -1,4 +1,6 @@
 #include "bridge.hpp"
+#include <shinki_emu.h>
+static_assert(ShinkiEmuCORE_LAYOUT == 0x53484b4900040002ULL, "CoreKit v4 layout 2 required");
 #include <algorithm>
 #include <cstring>
 #include <filesystem>
