@@ -1,8 +1,9 @@
 {
-  "plugin_id": "np2kai",
+  "plugin_id": "NP2kai",
   "family_id": "pc98",
   "display_name": "Neko Project II kai",
-  "version": "0.86.0-shinki-2",
+  "version": "0.86.0-shinki-3",
+  "target": "wasm32-unknown-emscripten",
   "prebuilt": "out",
   "license": "See bundled notices",
   "licenses": [
@@ -36,7 +37,7 @@
     "LICENSES/softfloat3/np2_memo.txt",
     "LICENSES/softfloat3/README.txt",
     "LICENSES/softfloat3/README2.txt",
-    "LICENSES/全体説明.txt"
+    "shinki/overview-ja.txt"
   ],
   "userFiles": [
     ".shinki/np2kai/"

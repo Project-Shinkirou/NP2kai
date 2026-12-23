@@ -1,8 +1,8 @@
 """Package a freshly built Windows core for the reviewed fork catalog."""
 from pathlib import Path
-import sys,json,hashlib,zipfile
+import os,sys,json,hashlib,zipfile
 root=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(root.parent/"CoreKit/tools/core-ci"))
+sys.path.insert(0,str(Path(os.environ.get("COREKIT",root.parent/"CoreKit"))/"tools/core-ci"))
 from stage_core import git, fork_version, tracked_runtime, check_image, ABI
 from verify_core_asset import verify_standalone
 
@@ -13,7 +13,7 @@ def release(plugin, upstream, branch, revision, sequence, dll):
     target="x86_64-pc-windows-msvc"
     repo="https://github.com/Project-Shinkirou/"+plugin
     commit=git(root,"rev-parse","HEAD")
-    version,identity=fork_version(repo,commit,dict(adapter_branch="codex/windows-library-v4",
+    version,identity=fork_version(repo,commit,dict(adapter_branch="shinki/formal-pc98",
         release_sequence=sequence,upstream_identity=dict(repo="https://github.com/"+upstream,
         ref_kind="branch",ref_name=branch,commit=revision)))
     runtime=tracked_runtime(root,commit,target)
@@ -59,4 +59,4 @@ def release(plugin, upstream, branch, revision, sequence, dll):
     (dest/"receipt.json").write_text(json.dumps(receipt),encoding="utf8")
     verify_standalone(dest,plugin,target)
     print(path)
-release("NP2kai","AZO234/NP2kai","wx_alpha","5939e0c6d5985c4c08fc70f289a83290e5d3e6f7",2,"shinki/out/shinki_emu_np2kai.dll")
+release("NP2kai","AZO234/NP2kai","wx_alpha","5939e0c6d5985c4c08fc70f289a83290e5d3e6f7",3,"shinki/out/shinki_emu_np2kai.dll")

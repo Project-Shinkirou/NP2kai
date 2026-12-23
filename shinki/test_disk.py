@@ -49,8 +49,27 @@ pause:
  out 0xa5,al
  in al,0xa9
  mov ax,[es:0x4000]
-stop:
- jmp stop
+ mov di,160*10+24
+ mov al,'0'
+ stosb
+ dec di
+waitkey:
+ xor ah,ah
+ int 0x18
+ inc byte [es:di]
+ mov ah,0x17
+ int 0x18
+ mov dx,8
+tone:
+ mov cx,0xffff
+sound:
+ in al,0x60
+ loop sound
+ dec dx
+ jnz tone
+ mov ah,0x18
+ int 0x18
+ jmp waitkey
 hello: db 'SHINKI PC98 CAPTION TEST'
 helloEnd:
 times 1024-($-$$) db 0
