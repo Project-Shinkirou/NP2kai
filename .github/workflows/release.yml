@@ -1,0 +1,75 @@
+name: NP2kai release
+on:
+  push:
+    tags: ['0.86.0-shinki-3']
+permissions:
+  contents: read
+env:
+  COREKIT_SHA: c727bf162d479431254d859184dfad5d27778a6a
+  MANAGER_SHA: f1953b67870d081395088308353e997ad7f81c06
+jobs:
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: NP2kai
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: Project-Shinkirou/ShinkiEMU-CoreKit
+          ref: ${{ env.COREKIT_SHA }}
+          path: CoreKit
+          persist-credentials: false
+      - working-directory: NP2kai
+        run: |
+          python shinki/build.py windows
+          if ($LASTEXITCODE) { exit 1 }
+          python shinki/release.py
+          if ($LASTEXITCODE) { exit 1 }
+          choco install nasm -y --no-progress
+          $env:Path += ";$env:ProgramFiles\NASM"
+          python shinki/test_disk.py fixture
+          if ($LASTEXITCODE) { exit 1 }
+          g++ -std=c++17 -I../CoreKit/Source/FamilyApi/shinki-emu-abi/include -Isdl/libretro/libretro-common/include ../CoreKit/Source/SDK/shinki-emu-libretro/smoke.cpp -o smoke.exe
+          if ($LASTEXITCODE) { exit 1 }
+          ./smoke.exe "$PWD/shinki/out/shinki_emu_np2kai.dll" "$PWD/fixture"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: np2kai-windows
+          path: NP2kai/shinki/out/branch-*/**
+          if-no-files-found: error
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: NP2kai
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: Project-Shinkirou/ShinkiEMU-CoreKit
+          ref: ${{ env.COREKIT_SHA }}
+          path: CoreKit
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: Project-Shinkirou/ShinkiEMU
+          ref: ${{ env.MANAGER_SHA }}
+          path: ShinkiEMU
+          sparse-checkout: Platforms/Web/web.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 6.0.6
+      - working-directory: NP2kai
+        run: |
+          python3 shinki/build.py web
+          python3 shinki/stage_browser.py
+          node --input-type=module --check < shinki/out/core.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: np2kai-web
+          path: NP2kai/shinki/out/browser/
+          if-no-files-found: error

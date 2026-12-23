@@ -1,6 +1,6 @@
 # NP2kai for ShinkiEMU
 
-本地实验版基于 AZO234/NP2kai 5939e0c6d5985c4c08fc70f289a83290e5d3e6f7。Windows 包使用 CoreKit e1de471b7ae6c54a6c1e7fe1b9f1f27cec92d922，需支持 PC-98 的 ABI v4 Manager。请将 NP2kai、CoreKit 和 ShinkiEMU 三个仓库放在同一目录中。
+本地实验版基于 AZO234/NP2kai 5939e0c6d5985c4c08fc70f289a83290e5d3e6f7。Windows 包使用 CoreKit c727bf162d479431254d859184dfad5d27778a6a，需支持 PC-98 的 ABI v4 Manager。请将 NP2kai、CoreKit 和 ShinkiEMU 三个仓库放在同一目录中。
 
 ## 构建
 
@@ -8,7 +8,9 @@
 
 ```powershell
 python shinki/build.py windows
+python shinki/release.py
 python shinki/build.py web
+python shinki/stage_browser.py
 Set-Location ../ShinkiEMU
 python Platforms/Web/web.py build --producer ../NP2kai/shinki/web.json --base-url http://127.0.0.1:8104
 python Platforms/Web/web.py serve --port 8104
@@ -37,4 +39,9 @@ Manager Web 的 Rust 和 wasm-bindgen 依赖见其 Platforms/Web/README.md。Win
 用 NASM 和 python shinki/test_disk.py DIRECTORY 创建一次性测试盘。将 BIOS 副本放入 DIRECTORY/np2kai 后，运行 python shinki/check_web.py DIRECTORY --channel chrome 或使用 msedge。测试拦截本地翻译地址，断言渐进字幕没有重复前缀，只产生一项稳定的测试短句请求。
 
 上游改动集中在 libretro 构建、参数和设备释放、文件打开、字体编码与 40/80 列文字行观测。通用 ABI、帧和输入代码在 CoreKit。样本验证见 docs/coverage/np2kai.md。
-After packaging the Windows DLL, run python shinki/release.py to create the Windows archive and validate the fork identity, descriptor, licenses and file hashes using CoreKit e1de471b7ae6c54a6c1e7fe1b9f1f27cec92d922.
+
+## Release checks
+
+Use clean sibling checkouts of ShinkiEMU-CoreKit (named CoreKit) and ShinkiEMU at f1953b67870d081395088308353e997ad7f81c06 for the Web runner. Use Emscripten 6.0.6 for wasm32. Run the four producer commands above from the tagged checkout. Only the archives accompanied by receipt.json are release artifacts. The Windows bridge owns the clock and WinMM output. Web runs a single software-rendered instance with in-memory disk copies. Large hard disks and quick states must fit browser memory and storage quotas. A normal session close flushes changed files. Never include user disks, firmware, fonts or save files in a release.
+
+The generated test.hdm writes a counter below the text. Press Enter to increment it and sound a tone. Save, close, reopen and load to check the counter. This exercise does not certify commercial titles.
