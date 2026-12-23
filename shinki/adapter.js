@@ -15,7 +15,17 @@ export function open(module,query,host) {
     if(host.readAt(i,0,b)!==b.length)throw Error('Short disk read')
     mount(path,b)
   })
-  for(const [path,bytes] of host.saves)if(path.startsWith('.shinki/np2kai/'))mount(path,bytes)
+  // Manager excludes .shinki from rescans. Keep writable media out of
+  // disk detection by using a save suffix outside the private tree.
+  const external='NP2kai-saves/'
+  const internal='.shinki/np2kai/'
+  for(const [path,bytes] of host.saves){
+    if(path.startsWith(internal))mount(path,bytes)
+    if(!path.startsWith(external))continue
+    const name=path.slice(external.length)
+    if(/^[^/]+\.(d88|hdm|fdi|hdi|nhd|state)\.sav$/i.test(name))
+      mount(internal+name.slice(0,-4),bytes)
+  }
   const boot=host.settings.boot
   if(boot){
     const names=host.paths.filter(p=>/^[^/"\\]+\.(d88|hdm|fdi|hdi|nhd)$/i.test(p)).sort()
@@ -24,18 +34,19 @@ export function open(module,query,host) {
     mount('np2kai.cmd',new TextEncoder().encode('np2kai '+ordered.map(n=>JSON.stringify(n)).join(' ')))
   }
   function flush() {
-    const dir='.shinki/np2kai/'
+    const dir=internal
     for(const name of fs.readdir('/game/'+dir)){
       if(!/\.(d88|hdm|fdi|hdi|nhd|state)$/i.test(name))continue
       const current=fs.readFile('/game/'+dir+name)
-      const prior=host.saves.find(([p])=>p===dir+name)?.[1]
+      const dest=external+name+'.sav'
+      const prior=host.saves.find(([p])=>p===dest)?.[1]
       const source=prior??(fs.analyzePath('/game/'+name).exists?fs.readFile('/game/'+name):null)
       if(source?.length===current.length){
         let offset=0
         while(offset<current.length&&current[offset]===source[offset])offset++
         if(offset===current.length)continue
       }
-      host.write(dir+name,current)
+      host.write(dest,current)
     }
   }
   return module.openSession(host, {
