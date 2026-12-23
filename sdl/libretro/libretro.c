@@ -1193,6 +1193,7 @@ static void update_variables(void)
          np2oscfg.jastsnd = 1;
    }
 
+#if defined(SUPPORT_FMGEN)
    var.key = "np2kai_usefmgen";
    var.value = NULL;
 
@@ -1204,6 +1205,7 @@ static void update_variables(void)
          np2cfg.usefmgen = 0x01;
    }
 
+#endif
    var.key = "np2kai_xroll";
    var.value = NULL;
 

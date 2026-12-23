@@ -756,6 +756,12 @@ SOURCES_CXX :=
 
 include Makefile.common
 
+# The GPL SDK builds use NP2's own OPNA renderer, without FMGEN.
+ifneq ($(SHINKI),)
+NP2DEFINE := $(filter-out -DSUPPORT_FMGEN,$(NP2DEFINE))
+SOURCES_CXX := $(filter-out $(NP2_PATH)/sound/fmgen/%,$(SOURCES_CXX))
+endif
+
 INCFLAGS += $(NP21_INCFLAGS) \
 	-I$(NP2_PATH)/sdl/libretro \
 	-I$(NP2_PATH)/sdl/libretro/libretro-common/include \

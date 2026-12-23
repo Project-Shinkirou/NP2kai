@@ -16,6 +16,8 @@ def pack():
             files[path.relative_to(root).as_posix()] = path.read_bytes()
     files["MODIFICATIONS.md"]=(here/"MODIFICATIONS.md").read_bytes()
     files["LICENSES/libretro-header.txt"]=(here/"libretro-header.txt").read_bytes()
+    for notice in here.glob("CoreKit-LICENSE-*"):
+        files["LICENSES/"+notice.name] = notice.read_bytes()
     sys.path.insert(0,str(bridge))
     from package import package
     spec=json.loads((here/"web.json").read_text("utf8"))

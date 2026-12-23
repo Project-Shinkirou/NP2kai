@@ -5,7 +5,7 @@
   "version": "0.86.0-shinki-3",
   "target": "wasm32-unknown-emscripten",
   "prebuilt": "out",
-  "license": "See bundled notices",
+  "license": "GPL-3.0-only with upstream component notices",
   "licenses": [
     "LICENSE",
     "shinki/MODIFICATIONS.md",
@@ -37,7 +37,10 @@
     "LICENSES/softfloat3/np2_memo.txt",
     "LICENSES/softfloat3/README.txt",
     "LICENSES/softfloat3/README2.txt",
-    "shinki/overview-ja.txt"
+    "shinki/overview-ja.txt",
+    "shinki/CoreKit-LICENSE-GPL-3.0",
+    "shinki/CoreKit-LICENSE-APACHE",
+    "shinki/CoreKit-LICENSE-MIT"
   ],
   "userFiles": [
     "NP2kai-saves/"

@@ -353,6 +353,7 @@ struct retro_core_option_definition option_defs_us[] = {
       },
       "ON"
    },
+#if defined(SUPPORT_FMGEN)
    {
       "np2kai_usefmgen",
       "Sound Generator",
@@ -364,6 +365,7 @@ struct retro_core_option_definition option_defs_us[] = {
       },
       "fmgen"
    },
+#endif
    {
       "np2kai_volume_M",
       "Volume Master",
@@ -1238,6 +1240,7 @@ struct retro_core_option_definition option_defs_ja[] = {
       },
       "ON"
    },
+#if defined(SUPPORT_FMGEN)
    {
       "np2kai_usefmgen",
       "音源ジェネレータ （要リスタート）",
@@ -1249,6 +1252,7 @@ struct retro_core_option_definition option_defs_ja[] = {
       },
       "fmgen"
    },
+#endif
    {
       "np2kai_volume_M",
       "ボリューム： マスター",
