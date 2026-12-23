@@ -212,6 +212,7 @@ NP2CFG np2cfg = {
     64,
     64,
     64,
+    128, /* vol_midi */
 #endif /* SUPPORT_FMGEN */
     1,
     0x82,
@@ -691,6 +692,7 @@ void pccore_setdefault(void) {
       64,
       64,
       64,
+      128, /* vol_midi */
       64,
 #endif
       1,
