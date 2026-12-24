@@ -1,4 +1,9 @@
+#ifndef SHINKI_VERSION
+#define SHINKI_VERSION "0.1.0-local.native"
+#endif
 #include "bridge.hpp"
+#include <shinki_emu.h>
+static_assert(ShinkiEmuCORE_LAYOUT == 0x53484b4900040002ULL, "CoreKit v4 layout 2 required");
 #include <algorithm>
 #include <cstring>
 #include <filesystem>
@@ -123,16 +128,6 @@ static void installHook(void (*sink)(const char *)) {
   previous.clear();
   hook_fontrom_setoutput(sink ? capture : nullptr);
 }
-static bool firmwareStatus(const std::string &line) {
-  const auto pos = line.find_first_not_of(' ');
-  if (pos == std::string::npos) return false;
-  if (line.compare(pos, 9, "CPU MODE ") == 0)
-    return line.substr(pos) == "CPU MODE High" || line.substr(pos) == "CPU MODE Low" ||
-           line.find(" MEMORY ") != std::string::npos;
-  return line.compare(pos, 7, "MEMORY ") == 0 &&
-         line.find("KB OK", pos + 7) != std::string::npos &&
-         line.find_first_not_of(" 0123456789KB+OK", pos + 7) == std::string::npos;
-}
 static void flushRows() {
   hook_fontrom_flush();
   if (!emitLine)
@@ -140,7 +135,7 @@ static void flushRows() {
   if (quiet < 10)
     ++quiet;
   if (rows.empty()) {
-    if (!rawText.empty() && !firmwareStatus(rawText))
+    if (!rawText.empty())
       emitLine(rawText.c_str());
     rawText.clear();
     return;
@@ -167,13 +162,7 @@ static void flushRows() {
     return;
   std::string block, preceding;
   for (auto &[y, line] : changed) {
-    // PC-98 boot diagnostics redraw the memory counter on every test.
-    // Keep ordinary English game text and suppress only this firmware pattern.
-    if (firmwareStatus(line)) continue;
-    const auto start = line.find_first_not_of(' ');
-    if (start != std::string::npos && !preceding.empty() &&
-        line.substr(start) == preceding.substr(preceding.find_first_not_of(' ')))
-      continue;
+    if (line == preceding) continue;
     preceding = line;
     // A scrolling text plane can expose the tail of the preceding scanline.
     size_t overlap = std::min(block.size(), line.size());
@@ -193,6 +182,6 @@ static void flushRows() {
     previous = block;
   }
 }
-const RetroProducer producer = {"pc98",      "np2kai",    "Neko Project II kai",
+const RetroProducer producer = {"pc98",      "NP2kai",    "Neko Project II kai",
                                 "NEC PC-98", "pc98-disk", resolve,
-                                installHook, flushRows, "0.86.0-shinki-2"};
+                                installHook, flushRows, SHINKI_VERSION};

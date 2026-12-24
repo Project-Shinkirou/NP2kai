@@ -3,7 +3,7 @@
   "android_context": "optional",
   "implementations": [
     {
-      "plugin_id": "np2kai",
+      "plugin_id": "NP2kai",
       "family_id": "pc98"
     }
   ]

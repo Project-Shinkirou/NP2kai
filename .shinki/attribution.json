@@ -1,0 +1,10 @@
+{
+  "adapter_branch": "shinki/native-layout2",
+  "release_sequence": 4,
+  "upstream_identity": {
+    "repo": "https://github.com/AZO234/NP2kai",
+    "ref_kind": "branch",
+    "ref_name": "wx_alpha",
+    "commit": "5939e0c6d5985c4c08fc70f289a83290e5d3e6f7"
+  }
+}
