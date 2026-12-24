@@ -19,7 +19,7 @@ jobs:
     uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@707a18d04ccf2dadd1c28b9e2a7ea82fab060bdd
     with:
       corekit-rev: 707a18d04ccf2dadd1c28b9e2a7ea82fab060bdd
-      runner: macos-15
+      runner: macos-15-intel
       plugin-id: NP2kai
       producer: shinki-np2kai-producer
       target: ${{ matrix.target }}
