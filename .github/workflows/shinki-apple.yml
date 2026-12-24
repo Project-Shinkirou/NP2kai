@@ -1,0 +1,30 @@
+name: ShinkiEMU Apple release candidates
+on:
+  push:
+    branches: [shinki/apple-layout2]
+    paths: ['.shinki/**', 'shinki/**', 'Cargo.*', '.github/workflows/shinki-apple.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shinki-apple-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apple:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        target: [aarch64-apple-darwin, x86_64-apple-darwin, aarch64-apple-ios]
+    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@707a18d04ccf2dadd1c28b9e2a7ea82fab060bdd
+    with:
+      corekit-rev: 707a18d04ccf2dadd1c28b9e2a7ea82fab060bdd
+      runner: macos-15
+      plugin-id: NP2kai
+      producer: shinki-np2kai-producer
+      target: ${{ matrix.target }}
+      attribution: .shinki/attribution.json
+      mode: ${{ matrix.target == 'aarch64-apple-ios' && 'signed-input' || 'standalone' }}
+      archive-signed-input: ${{ matrix.target == 'aarch64-apple-ios' }}
+      submodules: 'false'
+      upload: true

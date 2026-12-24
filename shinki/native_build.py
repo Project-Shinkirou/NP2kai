@@ -21,4 +21,4 @@ if __name__ == "__main__":
     files = {"LICENSE":(root/"LICENSE").read_bytes()}
     files.update({p.relative_to(root).as_posix():p.read_bytes() for p in (root/"LICENSES").rglob("*") if p.is_file()})
     files["MODIFICATIONS.md"] = (root/"shinki/MODIFICATIONS.md").read_bytes()
-    build.package(library, files)
+    build.report(library, files)

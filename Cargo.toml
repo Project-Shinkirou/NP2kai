@@ -1,0 +1,10 @@
+[package]
+name = "shinki-np2kai-producer"
+version = "0.86.0"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+build = "shinki/build.rs"
+
+[lib]
+path = "shinki/lib.rs"
