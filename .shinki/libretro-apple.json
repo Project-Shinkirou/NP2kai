@@ -1,6 +1,6 @@
 {
   "plugin_id": "NP2kai",
-  "tag": "0.86.0-shinki-5",
+  "tag": "0.86.0-shinki-6",
   "targets": [
     "aarch64-apple-darwin",
     "x86_64-apple-darwin",

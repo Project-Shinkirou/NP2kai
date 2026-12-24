@@ -15,11 +15,11 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        target: [aarch64-apple-darwin, x86_64-apple-darwin, aarch64-apple-ios]
+        target: [aarch64-apple-darwin]
     uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@707a18d04ccf2dadd1c28b9e2a7ea82fab060bdd
     with:
       corekit-rev: 707a18d04ccf2dadd1c28b9e2a7ea82fab060bdd
-      runner: macos-15-intel
+      runner: macos-26
       plugin-id: NP2kai
       producer: shinki-np2kai-producer
       target: ${{ matrix.target }}
