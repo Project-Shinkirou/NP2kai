@@ -1,6 +1,6 @@
 {
-  "adapter_branch": "shinki/apple-layout2",
-  "release_sequence": 6,
+  "adapter_branch": "shinki/release",
+  "release_sequence": 7,
   "upstream_identity": {
     "repo": "https://github.com/AZO234/NP2kai",
     "ref_kind": "branch",

@@ -1,20 +1,7 @@
 # NP2kai for ShinkiEMU
 
-本地实验版基于 AZO234/NP2kai 5939e0c6d5985c4c08fc70f289a83290e5d3e6f7。Windows 包使用 CoreKit 86b061971e5cd4e6a249e9d159ab939128d3d086，需支持 PC-98 的 ABI v4 Manager。请将 NP2kai、CoreKit 和 ShinkiEMU 三个仓库放在同一目录中。
-
-## 构建
-
-使用 Python 3、GNU Make、MinGW-w64 和已激活的 Emscripten SDK。在 NP2kai 根目录执行以下命令。
-
-```powershell
-python shinki/build.py windows
-python shinki/build.py web
-Set-Location ../ShinkiEMU
-python Platforms/Web/web.py build --producer ../NP2kai/shinki/web.json --base-url http://127.0.0.1:8104
-python Platforms/Web/web.py serve --port 8104
-```
-
-Manager Web 的 Rust 和 wasm-bindgen 依赖见其 Platforms/Web/README.md。Windows 本地包位于 shinki/out/np2kai-windows.zip。仅用实验版 ABI v4 Manager 导入。核心不附带游戏、BIOS 或字体 ROM。
+基于 AZO234/NP2kai 的 wx_alpha 快照 5939e0c6d5985c4c08fc70f289a83290e5d3e6f7。
+使用支持 PC-98 的 ABI v4 layout 2 Manager。构建与发版见 [NATIVE.md](NATIVE.md)。
 
 ## 使用
 
@@ -37,21 +24,3 @@ Manager Web 的 Rust 和 wasm-bindgen 依赖见其 Platforms/Web/README.md。Win
 用 NASM 和 python shinki/test_disk.py DIRECTORY 创建一次性测试盘。将 BIOS 副本放入 DIRECTORY/np2kai 后，运行 python shinki/check_web.py DIRECTORY --channel chrome 或使用 msedge。测试拦截本地翻译地址，断言渐进字幕没有重复前缀，只产生一项稳定的测试短句请求。
 
 上游改动集中在 libretro 构建、参数和设备释放、文件打开、字体编码与 40/80 列文字行观测。通用 ABI、帧和输入代码在 CoreKit。样本验证见 docs/coverage/np2kai.md。
-After packaging the Windows DLL, run python shinki/release.py to create the Windows archive and validate the fork identity, descriptor, licenses and file hashes using CoreKit 86b061971e5cd4e6a249e9d159ab939128d3d086.
-
-
-## Windows caption development branch
-
-Use CoreKit acd48972f2def8bcfbc79061572acce147c0953e for this branch. The earlier release instructions document the published package. Recompile the bridge and producer together. Caption v2 sends a replaceable draft followed by a stable JSON view for host translation. Hosts advertising v1 alone receive UTF-8 captions. Translation is overlay-only.
-
-PC-98 text comes from the font ROM and text-plane redraw callbacks. Boot memory counters are suppressed and adjacent rows differing only in indentation are coalesced. The adapter can still expose menus and BASIC prompts. Bitmap-only lettering has no text-plane representation.
-
-
-## Cross-platform development
-
-Use the matching CoreKit libretro-platforms development branch. The bridge
-uses the host audio service and shared Rust PCM converter and encoding
-services. For Linux, Android, OpenHarmony and Apple SDK targets, run
-python shinki/native_build.py <Rust target> with the appropriate SDK.
-Windows continues to use the native Windows recipe. The local development
-package is not a reviewed release identity.

@@ -1,7 +1,38 @@
-# Native extension release 4
+# NP2kai release candidates
 
-This branch supplies Linux x86_64, Android arm64/x86_64 and OpenHarmony arm64/x86_64. Windows and Web stay on release 3. These are build-only targets. Runtime and audio device compatibility are unverified.
+The source branch is [shinki/release](https://github.com/Project-Shinkirou/NP2kai/tree/shinki/release).
+Build on the private 2018wzh/NP2kai Forgejo repository. The default branch
+owns the manual Actions workflow in .forgejo/workflows/platforms.yml.
 
-Use Project-Shinkirou/ShinkiEMU-CoreKit at dc28addb5802cf48f99a1b5345bc10c70a90a5bb. Build the libretro engine as a PIC static archive using the make arguments in native_build.py. Compile the SDK shinki-emu-libretro/bridge.cpp and shinki/producer.cpp with C++17, hidden visibility, the SDK bridge, ABI and engine libretro headers. Define SHINKI_VERSION as the quoted canonical version computed by tools/core-ci/stage_core.py fork_version from .shinki/attribution.json and the checkout commit. Link with the platform C++ runtime, dl, m and z. Export only shinki_emu_query and set ELF max-page-size to 16384.
+1. Review the upstream revision, attribution and target plan under .shinki.
+   Reserve the next unused release sequence. The candidate tag format is
+   `0.86.0-shinki-N`. Pin the reviewed GitHub producer and CoreKit commits
+   and the corresponding tag in the Forgejo workflow.
+2. Run platforms.yml on Forgejo. The matrix builds all ten targets with the
+   same source and release identity. Each job uploads candidate-<triple>
+   containing the ZIP, core.json and receipt.json. No GitHub write token is
+   used by the workers.
+3. Download the ten candidates, preserving their separate directories.
+   Use CoreKit tools/core-ci/publish_core.py with the exact GitHub checkout,
+   tag, attribution, targets and ten --artifact arguments to verify them.
+   Review both origins and hashes before publishing. Never silently reduce
+   the matrix to work around a missing package.
+4. With release approval, tag that same commit and publish the verified
+   artifacts with the authenticated maintainer gh environment. Keep the
+   corresponding Forgejo release and GitHub ZIPs byte-identical. Pushing a
+   GitHub tag alone does not build or publish the core.
 
-Use the non-threaded disk frontend. No games, firmware or user fonts are included.
+| Platform | ZIP targets |
+| --- | --- |
+| Windows | x86_64 |
+| Linux | x86_64 |
+| macOS | Apple Silicon, Intel |
+| Android | arm64, x86_64 |
+| iOS | arm64 device |
+| OpenHarmony | arm64 device, x86_64 QA |
+| Web | wasm32-unknown-emscripten |
+
+iOS and OpenHarmony ZIPs are inputs for Manager assembly and signing.
+A release does not certify device/game behavior. Catalog review, Web profile
+approval and portal deployment remain separate from the GitHub release.
+For a transient runner failure, retry only failed jobs in the same run.
