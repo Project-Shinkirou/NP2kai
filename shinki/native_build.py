@@ -8,7 +8,8 @@ from native import Build, run
 def engine(build, src, args):
     platform = "ios-arm64" if build.ios else "osx" if build.apple else "unix"
     if build.apple:
-        args += ["IOSSDK="+build.sdk, "ARCHFLAGS=-arch "+build.arch]
+        # ymfm uses std::make_unique. The upstream Apple defaults still request C++11.
+        args += ["IOSSDK="+build.sdk, "ARCHFLAGS=-arch "+build.arch, "CXX_VER=-std=c++17"]
     run([*args, "-f", "Makefile.libretro", "platform="+platform,
          "SHINKI=1", "SUPPORT_NP2_THREAD=0", "NP2KAI_VERSION=rev.22",
          "NP2KAI_HASH=5939e0c"], cwd=src/"sdl")
