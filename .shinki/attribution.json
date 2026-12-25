@@ -1,5 +1,5 @@
 {
-  "adapter_branch": "shinki/release",
+  "adapter_branch": "shinki",
   "release_sequence": 7,
   "upstream_identity": {
     "repo": "https://github.com/AZO234/NP2kai",

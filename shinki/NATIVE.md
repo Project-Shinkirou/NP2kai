@@ -1,6 +1,12 @@
 # NP2kai release candidates
 
-The source branch is [shinki/release](https://github.com/Project-Shinkirou/NP2kai/tree/shinki/release).
+The source branch is [shinki](https://github.com/Project-Shinkirou/NP2kai/tree/shinki).
+Keep the upstream branch `wx_alpha` and its attribution unchanged. New builds
+record `shinki` in `.shinki/attribution.json`. Historical packages retain
+their original adapter branch and commit. Use CoreKit
+`7741c94ba02f27bfbb0f5521e5a2e9104d79111f` or a reviewed successor that
+recognizes the current adapter branch.
+
 Build on the private 2018wzh/NP2kai Forgejo repository. The default branch
 owns the manual Actions workflow in .forgejo/workflows/platforms.yml.
 
