@@ -4,8 +4,9 @@ The source branch is [shinki](https://github.com/Project-Shinkirou/NP2kai/tree/s
 Keep the upstream branch `wx_alpha` and its attribution unchanged. New builds
 record `shinki` in `.shinki/attribution.json`. Historical packages retain
 their original adapter branch and commit. Use CoreKit
-`7741c94ba02f27bfbb0f5521e5a2e9104d79111f` or a reviewed successor that
-recognizes the current adapter branch.
+`3ba9bdbf92c73ce9da0954f90c7561cdd728201b` or a reviewed successor that
+recognizes the current adapter branch and declares `shinki.emu.caption_output`
+from the libretro text callbacks.
 
 Build on the private 2018wzh/NP2kai Forgejo repository. The default branch
 owns the manual Actions workflow in .forgejo/workflows/platforms.yml.
