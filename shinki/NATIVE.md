@@ -1,5 +1,16 @@
 # NP2kai release candidates
 
+For Android SAF use CoreKit with ProbeTreeV1 and the directory-aware
+libretro bridge. A file grant exposes a single D88, HDI, HDM, FDI or NHD.
+A directory grant can include `np2kai.cmd` and a read-only `np2kai/`
+BIOS folder. Quote relative paths with spaces and use forward slashes.
+For example, `np2kai "Disks/Boot A.d88" "Disks/Data B.d88"` loads two
+disks in that order. The command is validated during probe and open.
+The emulator sees only internal disk aliases and a memory-backed command.
+Changed 4 KiB blocks persist by original relative name under the game's
+save root, so reordering the list keeps each disk's edits separate.
+The configuration remains writable in the game's system folder.
+
 The source branch is [shinki](https://github.com/Project-Shinkirou/NP2kai/tree/shinki).
 Keep the upstream branch `wx_alpha` and its attribution unchanged. New builds
 record `shinki` in `.shinki/attribution.json`. Historical packages retain

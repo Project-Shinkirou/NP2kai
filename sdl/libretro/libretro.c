@@ -860,6 +860,11 @@ void retro_set_environment(retro_environment_t cb)
    BOOL allow_no_game = true;
 
    environ_cb = cb;
+#ifdef SHINKI_ROWS
+   struct retro_vfs_interface_info vfs = { 2, NULL };
+   if (cb(RETRO_ENVIRONMENT_GET_VFS_INTERFACE, &vfs))
+      filestream_vfs_init(&vfs);
+#endif
 
    //bool no_rom = !LR_REQUIRESROM;
    //environ_cb(RETRO_ENVIRONMENT_SET_SUPPORT_NO_GAME, &no_rom);
