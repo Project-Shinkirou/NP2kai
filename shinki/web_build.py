@@ -1,5 +1,8 @@
 """Build with MinGW-w64 or an activated Emscripten SDK and GNU Make."""
 from pathlib import Path
+import json
+upstream_hash = json.loads((Path(__file__).resolve().parents[1] / ".shinki/attribution.json")
+                           .read_bytes())["upstream_identity"]["commit"][:7]
 import os, json, shutil, subprocess, sys, tempfile
 here = Path(__file__).resolve().parent
 root = here.parent
@@ -20,7 +23,7 @@ def build():
             if not (root/name).is_file():continue
             (src/name).parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(root/name,src/name)
-        make=["make","-j2","-f","Makefile.libretro","STATIC_LINKING=1","TARGET=np.a","SHINKI=1","SUPPORT_NP2_THREAD=0","NP2KAI_VERSION=rev.22","NP2KAI_HASH=5939e0c"]
+        make=["make","-j2","-f","Makefile.libretro","STATIC_LINKING=1","TARGET=np.a","SHINKI=1","SUPPORT_NP2_THREAD=0","NP2KAI_VERSION=rev.22","NP2KAI_HASH=" + upstream_hash]
         make+=["platform=emscripten","CC=emcc","CXX=em++","AR=emar","SUPPORT_ASYNC_CPU=0"]
         run(make,cwd=src/"sdl")
         shutil.copyfile(src/"sdl/np.a",archive)

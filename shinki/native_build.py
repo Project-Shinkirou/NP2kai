@@ -1,4 +1,7 @@
 from pathlib import Path
+import json
+upstream_hash = json.loads((Path(__file__).resolve().parents[1] / ".shinki/attribution.json")
+                           .read_bytes())["upstream_identity"]["commit"][:7]
 import sys, os
 root = Path(__file__).resolve().parents[1]
 kit = Path(os.environ.get("SHINKI_COREKIT_ROOT", root.parent / "CoreKit"))
@@ -8,7 +11,7 @@ from native import Build, run
 def windows(build, src, library):
     from native import BRIDGE
     run(["make", "-j2", "-f", "Makefile.libretro", "STATIC_LINKING=1", "TARGET=np.a",
-         "SHINKI=1", "SUPPORT_NP2_THREAD=0", "NP2KAI_VERSION=rev.22", "NP2KAI_HASH=5939e0c",
+         "SHINKI=1", "SUPPORT_NP2_THREAD=0", "NP2KAI_VERSION=rev.22", "NP2KAI_HASH=" + upstream_hash,
          "platform=win"], cwd=src/"sdl")
     run(["g++", '-DSHINKI_VERSION="'+build.version+'"', "-O2", "-std=c++17",
          "-I"+str(kit/"Source/FamilyApi/shinki-emu-abi/include"), "-I"+str(BRIDGE),
@@ -25,7 +28,7 @@ def engine(build, src, args):
         args += ["IOSSDK="+build.sdk, "ARCHFLAGS=-arch "+build.arch, "CXX_VER=-std=c++17"]
     run([*args, "-f", "Makefile.libretro", "platform="+platform,
          "SHINKI=1", "SUPPORT_NP2_THREAD=0", "NP2KAI_VERSION=rev.22",
-         "NP2KAI_HASH=5939e0c"], cwd=src/"sdl")
+         "NP2KAI_HASH=" + upstream_hash], cwd=src/"sdl")
     return [src/"sdl/retro.a"], ["-lz"]
 
 if __name__ == "__main__":

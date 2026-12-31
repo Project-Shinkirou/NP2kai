@@ -1,0 +1,73 @@
+name: CoreKit manual platform check
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Target triple from the reviewed libretro plan
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/shinki'
+    runs-on: ubuntu-latest
+    outputs:
+      runner: ${{ steps.plan.outputs.runner }}
+      tag: ${{ steps.plan.outputs.tag }}
+      plugin: ${{ steps.plan.outputs.plugin }}
+      kit: ${{ steps.plan.outputs.kit }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: plan
+        shell: python
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          import json, os, re
+          from pathlib import Path
+          plan = json.loads(Path(".shinki/libretro.json").read_bytes())
+          attribution = json.loads(Path(".shinki/attribution.json").read_bytes())
+          tag = f"{plan['version']}-shinki-{attribution['release_sequence']}"
+          calls = Path(".github/workflows/shinki-release.yml").read_text()
+          pins = set(re.findall(r"(?:core-(?:ci|publish)\.yml@|corekit-rev: )([0-9a-f]{40})", calls))
+          if len(pins) != 1:
+              raise ValueError("Inconsistent CoreKit pins")
+          target = os.environ["TARGET"]
+          if target not in plan["targets"]:
+              raise ValueError("Target outside reviewed plan")
+          runner = next((host for suffix, host in [
+              ("-msvc", "windows"), ("-darwin", "macos"), ("-ios", "ios"),
+              ("-android", "android"), ("-ohos", "ohos")] if target.endswith(suffix)), "ubuntu")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as f:
+              print("kit=" + pins.pop(), "runner=" + runner + "-latest", "tag=" + tag,
+                    "plugin=" + plan["plugin_id"], sep="\n", file=f)
+  build:
+    needs: plan
+    runs-on: ${{ needs.plan.outputs.runner }}
+    timeout-minutes: 180
+    steps:
+      - name: Run the pinned CoreKit driver on the selected commit
+        shell: bash
+        env:
+          CORE_PLUGIN: ${{ needs.plan.outputs.plugin }}
+          CORE_COMMIT: ${{ github.sha }}
+          CORE_TARGET: ${{ inputs.target }}
+          COREKIT_REV: ${{ needs.plan.outputs.kit }}
+          SHINKI_RELEASE_TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git init -q corekit
+          git -C corekit fetch -q --no-tags --depth=1 https://github.com/Project-Shinkirou/ShinkiEMU-CoreKit.git "$COREKIT_REV"
+          git -C corekit checkout -q --detach FETCH_HEAD
+          test "$(git -C corekit rev-parse HEAD)" = "$COREKIT_REV"
+          bash corekit/tools/core-ci/forgejo-libretro.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-${{ inputs.target }}
+          path: core-artifact/
+          if-no-files-found: error
